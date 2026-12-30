@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hooman Sohrabpoor · Backend Developer</title>
+<meta name="description" content="CV of Hooman Sohrabpoor, Python backend developer (FastAPI, PostgreSQL, Redis, Docker, CI/CD) and M.Sc. AI student researching LLM agents for AIOps.">
+<style>
+  :root {
+    --ink: #16202e;
+    --text: #2b3442;
+    --muted: #5f6b7a;
+    --accent: #1f3a5f;
+    --accent-soft: #e8eef5;
+    --line: #d9dfe6;
+    --side: #f3f5f8;
+    --page: #ffffff;
+    --bg: #e9edf2;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+    font-size: 9.1pt;
+    line-height: 1.36;
+  }
+  a { color: inherit; text-decoration: none; }
+  a:hover { text-decoration: underline; }
+
+  .toolbar {
+    max-width: 210mm; margin: 18px auto 0; padding: 0 16px;
+    display: flex; justify-content: flex-end; gap: 10px;
+  }
+  .btn {
+    font-size: 13px; font-weight: 600; color: #fff; background: var(--accent);
+    padding: 8px 14px; border-radius: 6px;
+  }
+  .btn:hover { text-decoration: none; opacity: .9; }
+
+  .page {
+    width: 210mm; min-height: 297mm; margin: 12px auto 28px;
+    background: var(--page);
+    box-shadow: 0 2px 18px rgba(20, 30, 45, .12);
+    display: grid; grid-template-columns: 66mm 1fr;
+  }
+
+  /* ---------- Sidebar ---------- */
+  .side { background: var(--side); padding: 9mm 6.5mm 8mm 7.5mm; border-right: 1px solid var(--line); }
+  .photo {
+    width: 38mm; height: 38mm; border-radius: 50%; display: block; margin: 0 auto 6mm;
+    object-fit: cover; border: 3px solid #fff; box-shadow: 0 1px 6px rgba(0,0,0,.18);
+  }
+  .side h2 {
+    font-size: 8.4pt; letter-spacing: 1.6pt; text-transform: uppercase; color: var(--accent);
+    margin: 5.5mm 0 2.3mm; padding-bottom: 1.4mm; border-bottom: 1.2px solid var(--accent);
+  }
+  .side h2:first-of-type { margin-top: 0; }
+  .contact { list-style: none; padding: 0; margin: 0; }
+  .contact li { margin-bottom: 2.2mm; word-break: break-word; font-size: 8.4pt; }
+  .contact .k { display: block; font-size: 7.4pt; color: var(--muted); text-transform: uppercase; letter-spacing: .8pt; }
+  .skill-group { margin-bottom: 2.6mm; }
+  .skill-group .k { font-weight: 700; color: var(--ink); font-size: 8.6pt; display: block; margin-bottom: .6mm; }
+  .tags { display: flex; flex-wrap: wrap; gap: 1.2mm; }
+  .tag {
+    font-size: 7.9pt; background: #fff; border: 1px solid var(--line); color: var(--ink);
+    border-radius: 3px; padding: .3mm 1.6mm;
+  }
+  .lang { display: flex; justify-content: space-between; margin-bottom: 1.4mm; }
+  .lang span:last-child { color: var(--muted); font-size: 8.4pt; }
+
+  /* ---------- Main ---------- */
+  .main { padding: 8.5mm 9mm 6mm 8mm; }
+  .name { font-family: Georgia, "Cambria", serif; font-size: 25pt; font-weight: 700; color: var(--ink); line-height: 1.05; margin: 0; }
+  .role { font-size: 12pt; font-weight: 600; color: var(--accent); margin: 2mm 0 0; }
+  .meta { color: var(--muted); font-size: 8.8pt; margin-top: 1.2mm; }
+  .summary { margin: 3.8mm 0 0; font-size: 9.3pt; color: var(--text); }
+
+  .main h2 {
+    font-size: 9pt; letter-spacing: 1.8pt; text-transform: uppercase; color: var(--accent);
+    margin: 4.6mm 0 2.2mm; display: flex; align-items: center; gap: 3mm;
+  }
+  .main h2::after { content: ""; flex: 1; height: 1.2px; background: var(--line); }
+
+  .item { margin-bottom: 2.8mm; break-inside: avoid; }
+  .item-head { display: flex; justify-content: space-between; align-items: baseline; gap: 4mm; }
+  .item-title { font-weight: 700; color: var(--ink); font-size: 9.9pt; }
+  .item-date { color: var(--muted); font-size: 8.5pt; white-space: nowrap; }
+  .item-sub { color: var(--muted); font-size: 8.7pt; margin-top: .3mm; }
+  .item-sub a { color: var(--accent); }
+  ul { margin: 1mm 0 0; padding-left: 4.2mm; }
+  li { margin-bottom: .5mm; }
+  li::marker { color: var(--accent); }
+  .stack { margin-top: 1mm; font-size: 8.3pt; color: var(--muted); }
+  .stack b { color: var(--accent); font-weight: 600; }
+
+  @media print {
+    @page { size: A4; margin: 0; }
+    body { background: #fff; }
+    .toolbar { display: none; }
+    .page { margin: 0; box-shadow: none; width: 210mm; height: 297mm; overflow: hidden; }
+  }
+
+  @media screen and (max-width: 820px) {
+    body { font-size: 15px; }
+    .toolbar { justify-content: center; }
+    .page { width: auto; min-height: 0; margin: 12px 16px 24px; grid-template-columns: 1fr; }
+    .side { border-right: none; border-bottom: 1px solid var(--line); padding: 24px 20px; }
+    .main { padding: 24px 20px; }
+    .photo { width: 120px; height: 120px; }
+    .name { font-size: 30px; }
+    .item-head { flex-direction: column; gap: 0; }
+  }
+</style>
+</head>
+<body>
+
+<div class="toolbar"><a class="btn" href="Hooman_Sohrabpoor_CV.pdf" download>Download PDF</a></div>
+
+<div class="page">
+  <aside class="side">
+    <img class="photo" src="photo.jpg" alt="Hooman Sohrabpoor">
+
+    <h2>Contact</h2>
+    <ul class="contact">
+      <li><span class="k">Email</span><a href="mailto:hooman.sohrab@gmail.com">hooman.sohrab@gmail.com</a></li>
+      <li><span class="k">LinkedIn</span><a href="https://www.linkedin.com/in/hooman-sohrabpoor">linkedin.com/in/hooman-sohrabpoor</a></li>
+      <li><span class="k">GitHub</span><a href="https://github.com/hoomanSohrabpoor">github.com/hoomanSohrabpoor</a></li>
+      <li><span class="k">Location</span>Rasht, Iran · Open to remote</li>
+    </ul>
+
+    <h2>Skills</h2>
+    <div class="skill-group"><span class="k">Languages</span>
+      <div class="tags"><span class="tag">Python</span><span class="tag">SQL</span><span class="tag">JavaScript</span></div></div>
+    <div class="skill-group"><span class="k">Backend</span>
+      <div class="tags"><span class="tag">FastAPI</span><span class="tag">Pydantic</span><span class="tag">SQLAlchemy</span><span class="tag">Alembic</span><span class="tag">REST API design</span><span class="tag">JWT auth</span><span class="tag">OpenAPI</span></div></div>
+    <div class="skill-group"><span class="k">Data</span>
+      <div class="tags"><span class="tag">PostgreSQL</span><span class="tag">Redis</span><span class="tag">SQLite</span></div></div>
+    <div class="skill-group"><span class="k">DevOps &amp; Cloud</span>
+      <div class="tags"><span class="tag">Docker</span><span class="tag">docker-compose</span><span class="tag">GitHub Actions</span><span class="tag">Kubernetes API</span><span class="tag">Render</span><span class="tag">Git</span></div></div>
+    <div class="skill-group"><span class="k">Quality &amp; Observability</span>
+      <div class="tags"><span class="tag">pytest</span><span class="tag">Coverage</span><span class="tag">Locust</span><span class="tag">Ruff</span><span class="tag">Structured logging</span><span class="tag">Sentry</span></div></div>
+    <div class="skill-group"><span class="k">AI</span>
+      <div class="tags"><span class="tag">LLMs</span><span class="tag">AI agents</span><span class="tag">AIOps</span></div></div>
+
+    <h2>Languages</h2>
+    <div class="lang"><span>Persian</span><span>Native</span></div>
+    <div class="lang"><span>English</span><span>Professional</span></div>
+  </aside>
+
+  <main class="main">
+    <h1 class="name">Hooman Sohrabpoor</h1>
+    <div class="role">Backend Developer · Python &amp; FastAPI</div>
+    <div class="meta">M.Sc. Artificial Intelligence student · Researching LLM agents for AIOps</div>
+
+    <p class="summary">
+      Backend developer building reliable, well-tested APIs with Python and FastAPI, with a focus on clean API design,
+      secure authentication, automated testing and Docker-based CI/CD. M.Sc. student in Artificial Intelligence,
+      researching how LLM agents can move from diagnosing IT incidents to taking safe action.
+    </p>
+
+    <h2>Projects</h2>
+
+    <div class="item">
+      <div class="item-head"><span class="item-title">KubeOps Platform · FastAPI Backend</span><span class="item-date">2026 · v1.0</span></div>
+      <div class="item-sub">Open-source, read-only Kubernetes operations platform · Team project, backend owner ·
+        <a href="https://github.com/Zhenyaof/kubeops-platform">github.com/Zhenyaof/kubeops-platform</a></div>
+      <ul>
+        <li>Designed 10 read-only REST endpoints (Pods, Nodes, Services, Deployments with rollout status, Events, logs, live CPU and memory) with pagination, validation and a full OpenAPI spec.</li>
+        <li>Added explicit timeouts and bounded retries on every Kubernetes call, liveness and readiness checks, centralized error handling for RBAC denials and unavailable clusters, structured JSON logs with request IDs, and optional API key authentication.</li>
+        <li>About 300 unit tests with 99% branch coverage (CI enforces 95%), plus integration tests against a real Kind cluster on every pull request; 11 merged pull requests.</li>
+      </ul>
+    </div>
+
+    <div class="item">
+      <div class="item-head"><span class="item-title">Expense Management API</span><span class="item-date">2026 · v1.1</span></div>
+      <div class="item-sub">Production-style REST API ·
+        <a href="https://github.com/hoomanSohrabpoor/expense-api">github.com/hoomanSohrabpoor/expense-api</a></div>
+      <ul>
+        <li>JWT authentication in HttpOnly cookies with refresh-token rotation and real logout through per-user token versioning; strict per-user data isolation.</li>
+        <li>PostgreSQL with SQLAlchemy and Alembic migrations, Redis cache-aside, English and Persian responses, and one structured error format.</li>
+        <li>88 automated tests; multi-stage Docker image; GitHub Actions pipeline with lint, tests and a full-stack smoke test against PostgreSQL and Redis.</li>
+        <li>Load-tested with Locust: 100 concurrent users, 0 failures, 31 ms median response time.</li>
+      </ul>
+    </div>
+
+    <div class="item">
+      <div class="item-head"><span class="item-title">Daily Briefing Bot · Telegram Assistant</span><span class="item-date">2026</span></div>
+      <div class="item-sub">Multi-user bot running 24/7 on Render and Neon PostgreSQL ·
+        <a href="https://github.com/hoomanSohrabpoor/daily-briefing-bot">github.com/hoomanSohrabpoor/daily-briefing-bot</a></div>
+      <ul>
+        <li>FastAPI webhook with secret-header verification; invite-only, per-user tasks and streaks.</li>
+        <li>Scheduled morning briefings, evening reminders and weekly reports with APScheduler; a briefing missed during a restart is sent once on recovery.</li>
+        <li>66 automated tests and a CI pipeline that runs them on both SQLite and PostgreSQL.</li>
+      </ul>
+    </div>
+
+    <div class="item">
+      <div class="item-head"><span class="item-title">Hooman Streak · iPhone Widget</span><span class="item-date">2026</span></div>
+      <div class="item-sub">JavaScript (Scriptable) ·
+        <a href="https://github.com/hoomanSohrabpoor/hooman-streak">github.com/hoomanSohrabpoor/hooman-streak</a></div>
+      <ul>
+        <li>Home and lock screen widget with timers stored as timestamps, per-day frozen history, and 20 automated tests in Node.js against a mocked API.</li>
+      </ul>
+    </div>
+
+    <h2>Experience</h2>
+    <div class="item">
+      <div class="item-head"><span class="item-title">Web Developer · Freelance (Remote)</span><span class="item-date">Sep 2026 – Nov 2026</span></div>
+      <ul>
+        <li>Built and customized a WordPress (Elementor) website for a client, turning requirements into working features and improving the user experience.</li>
+      </ul>
+    </div>
+
+    <h2>Education</h2>
+    <div class="item">
+      <div class="item-head"><span class="item-title">M.Sc. Artificial Intelligence</span><span class="item-date">2025 – 2027 (expected)</span></div>
+      <div class="item-sub">Islamic Azad University</div>
+      <ul><li>Research: LLM agents for IT operations (AIOps); writing a survey paper on moving from incident diagnosis to safe automated action.</li></ul>
+    </div>
+    <div class="item">
+      <div class="item-head"><span class="item-title">B.Sc. Computer Software Engineering</span><span class="item-date">2020 – 2024</span></div>
+      <div class="item-sub">Islamic Azad University · GPA 17.5 / 20</div>
+    </div>
+  </main>
+</div>
+
+</body>
+</html>
